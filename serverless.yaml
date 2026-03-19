@@ -1,0 +1,65 @@
+service: service-teste-lambda
+variablesResolutionMode: 20210326
+
+frameworkVersion: "3"
+
+# Para que não valide o uso de localstack como provider
+configValidationMode: off
+
+useDotenv: true
+
+plugins:
+  ### SÓ ATIVAR EM AMBIENTE DE DESENVOLVIMENTO LOCAL
+  - serverless-plugin-typescript
+  # https://www.serverless.com/plugins/serverless-offline/
+  - serverless-offline
+  # https://www.serverless.com/plugins/serverless-plugin-resource-tagging/
+  - serverless-plugin-resource-tagging
+  # https://www.serverless.com/plugins/serverless-tag-cloud-watch-logs/
+  - serverless-tag-cloud-watch-logs
+
+provider:
+  name: localstack # correto seria 'aws'
+  region: us-east-1
+  logRetentionInDays: 3
+  lambdaHashingVersion: 20201221
+  environment: ${self:custom.param.environment, null}
+  deploymentBucket: ${env:LAMBDA_DEPLOYMENT_BUCKET, '000'}
+  deploymentPrefix: ${self:service}
+
+custom:
+  param: ${file(serverless-env/development.yaml)}
+
+  serverlessPluginTypescript:
+    tsConfigFileLocation: './tsconfig.json'
+
+package:
+  patterns:
+    - "!buildspec.yaml"
+    - "!infrastructure/**"
+
+functions:
+  app:
+    handler: ${env:LAMBDA_HANDLER}
+    name: ${self:service}-${env:ENVIRONMENT_NAME}
+    runtime: ${env:LAMBDA_RUNTIME}
+    memorySize: ${env:LAMBDA_MEMORY_SIZE, 128}
+    timeout: ${env:LAMBDA_TIMEOUT}
+    maximumRetryAttempts: ${env:LAMBDA_MAXIMUM_RETRY_ATTEMPTS, 2}
+    role: ${env:LAMBDA_EXECUTION_ROLE_ARN, '0'}
+    layers: ${self:custom.param.layers, null}
+    environment:
+      NEW_RELIC_DISTRIBUTED_TRACING_ENABLED: false
+      NEW_RELIC_EXTENSION_SEND_FUNCTION_LOGS: true
+      NEW_RELIC_LAMBDA_HANDLER: ${env:LAMBDA_HANDLER}
+      ENVIRONMENT_NAME: ${env:ENVIRONMENT_NAME}
+
+    events: ${self:custom.param.events, null}
+
+    # vpc:
+    #   securityGroupIds:
+    #     - ${env:LAMBDA_SECURITY_GROUP_ID, '0'}
+    #   subnetIds:
+    #     - ${env:SUBNET_ID_0, '0'}
+    #     - ${env:SUBNET_ID_1, '0'}
+    #     - ${env:SUBNET_ID_2, '0'}

@@ -1,0 +1,21 @@
+{
+  "name": "template@name",
+  "version": "0.0.0",
+  "repository": "template@repo",
+  "author": "@lsbrel",
+  "private": true,
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.147",
+    "@types/node": "^22.13.10",
+    "nodemon": "^3.1.10",
+    "serverless": "^3.40.0",
+    "serverless-offline": "^13.9.0",
+    "serverless-plugin-typescript": "^2.1.5",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start:dev": "export ENVIRONMENT_NAME=development && nodemon --watch src --ext ts --exec 'sls offline -s development'"
+  },
+  "dependencies": {
+  }
+}

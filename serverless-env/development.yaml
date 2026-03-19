@@ -1,0 +1,4 @@
+events:
+  - http:
+      path: teste
+      method: get
