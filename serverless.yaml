@@ -14,9 +14,9 @@ plugins:
   # https://www.serverless.com/plugins/serverless-offline/
   - serverless-offline
   # https://www.serverless.com/plugins/serverless-plugin-resource-tagging/
-  - serverless-plugin-resource-tagging
+  # - serverless-plugin-resource-tagging
   # https://www.serverless.com/plugins/serverless-tag-cloud-watch-logs/
-  - serverless-tag-cloud-watch-logs
+  # - serverless-tag-cloud-watch-logs
 
 provider:
   name: localstack # correto seria 'aws'
